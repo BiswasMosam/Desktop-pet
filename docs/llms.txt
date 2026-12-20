@@ -1,0 +1,25 @@
+# Desktop-pet
+
+> A small desk companion: two rounded eyes on a 0.96 inch OLED, driven by an STM32 Black Pill. It glances around, blinks and dozes off, shows the time and the weather, and is the physical face of AMINAL, a Windows voice assistant.
+
+- Hardware: WeAct Black Pill (STM32F401CC or STM32F411CE), SSD1306 OLED, optional ESP-01 for WiFi
+- Firmware: C++ on the Arduino framework, built with PlatformIO
+- Cost: open source, MIT licence
+- Everything in one file: https://www.mosambiswas.com/Desktop-pet/llms-full.txt
+
+## Read
+
+- [The handbook](https://www.mosambiswas.com/Desktop-pet/): every face, trick and screen with real captures, the wiring, the firmware and the protocol
+- [The handbook as a PDF](https://www.mosambiswas.com/Desktop-pet/Desktop-pet-Handbook.pdf): 25 pages
+
+## Build
+
+- [Repository](https://github.com/BiswasMosam/Desktop-pet): the firmware and the tools
+- [README](https://github.com/BiswasMosam/Desktop-pet#readme): the parts and the wiring
+- [The enclosure](https://github.com/BiswasMosam/Desktop-pet/tree/master/enclosure): a 3D-printable head
+
+## Elsewhere
+
+- [AMINAL](https://github.com/BiswasMosam/Aminal-Public): the voice assistant it is the face of
+- [Mosam Biswas](https://www.mosambiswas.com/): the maker's portfolio
+- [llms.txt for the whole site](https://www.mosambiswas.com/llms.txt)

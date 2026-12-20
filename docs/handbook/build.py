@@ -7,6 +7,7 @@ Every screen image is a real frame-buffer capture from shots/*.npz, drawn
 as vector pixels (or, on the web, the GIF made from the same capture).
 """
 import html
+import json
 import re
 
 import numpy as np
@@ -204,17 +205,110 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 DESCRIPTION = ("The Desktop-pet handbook: a little OLED face for the desk that is Aminal's face, "
                "with real captures of every mood, trick and screen, and how it all works inside.")
 
+TITLE = "Desktop-pet Handbook · A desk companion on an STM32 and an OLED"
+
+# What the page is, for search engines. No app type: Google wants ratings with those.
+SCHEMA = json.dumps({
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://www.mosambiswas.com/Desktop-pet/#webpage",
+            "url": "https://www.mosambiswas.com/Desktop-pet/",
+            "name": "Desktop-pet Handbook · A desk companion on an STM32 and an OLED",
+            "description": "The Desktop-pet handbook: a little OLED face for the desk that is Aminal's face, with real captures of every mood, trick and screen, and how it all works inside.",
+            "inLanguage": "en",
+            "isPartOf": {
+                "@type": "WebSite",
+                "@id": "https://www.mosambiswas.com/#website",
+                "name": "Mosam Biswas Portfolio",
+                "url": "https://www.mosambiswas.com/"
+            },
+            "primaryImageOfPage": {
+                "@type": "ImageObject",
+                "url": "https://www.mosambiswas.com/Desktop-pet/og.png"
+            },
+            "breadcrumb": {
+                "@id": "https://www.mosambiswas.com/Desktop-pet/#breadcrumb"
+            },
+            "mainEntity": {
+                "@id": "https://www.mosambiswas.com/Desktop-pet/#project"
+            },
+            "author": {
+                "@id": "https://www.mosambiswas.com/#person"
+            }
+        },
+        {
+            "@type": "TechArticle",
+            "@id": "https://www.mosambiswas.com/Desktop-pet/#project",
+            "name": "Desktop-pet Handbook",
+            "description": "The Desktop-pet handbook: a little OLED face for the desk that is Aminal's face, with real captures of every mood, trick and screen, and how it all works inside.",
+            "url": "https://www.mosambiswas.com/Desktop-pet/",
+            "license": "https://opensource.org/license/mit",
+            "isAccessibleForFree": True,
+            "author": {
+                "@type": "Person",
+                "@id": "https://www.mosambiswas.com/#person",
+                "name": "Mosam Biswas",
+                "url": "https://www.mosambiswas.com/"
+            },
+            "headline": "Desktop-pet Handbook",
+            "image": "https://www.mosambiswas.com/Desktop-pet/og.png",
+            "datePublished": "2026-09-29",
+            "dateModified": "2026-10-02",
+            "mainEntityOfPage": {
+                "@id": "https://www.mosambiswas.com/Desktop-pet/#webpage"
+            },
+            "about": {
+                "@type": "SoftwareSourceCode",
+                "name": "Desktop-pet",
+                "codeRepository": "https://github.com/BiswasMosam/Desktop-pet",
+                "programmingLanguage": [
+                    "C++",
+                    "Python"
+                ]
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://www.mosambiswas.com/Desktop-pet/#breadcrumb",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Mosam Biswas",
+                    "item": "https://www.mosambiswas.com/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Desktop-pet Handbook",
+                    "item": "https://www.mosambiswas.com/Desktop-pet/"
+                }
+            ]
+        }
+    ]
+}, indent=2, ensure_ascii=False)
+
 PAGES_HEAD = f"""<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="{DESCRIPTION}">
 <meta name="theme-color" content="#07090b">
 <link rel="icon" href="{FAVICON}">
 <link rel="canonical" href="{SITE}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Desktop-pet Handbook">
+<meta property="og:title" content="{TITLE}">
 <meta property="og:description" content="{DESCRIPTION}">
 <meta property="og:url" content="{SITE}">
 <meta property="og:image" content="{SITE}og.png">
-<meta name="twitter:card" content="summary_large_image">"""
+<meta property="og:site_name" content="Desktop-pet">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The pet's two pixel eyes over the word DESKTOP-PET">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Mosam Biswas">
+<script type="application/ld+json">
+{SCHEMA}
+</script>"""
 
 
 def build(target):
@@ -230,6 +324,8 @@ def build(target):
     # pictures that aren't frame captures: next to the page on screen, in site/ for the PDF
     src = src.replace("{{SHOTS}}", "shots" if screen else "site/shots")
     src = src.replace("{{HEAD}}", PAGES_HEAD if target == "pages" else "")
+    if target == "pages":
+        src = src.replace("<title>Desktop-pet Handbook</title>", f"<title>{TITLE}</title>")
     src = src.replace("{{PDFLINK}}", PDF if target == "pages" else SITE + PDF)
     src = src.replace("{{WORDMARK}}", pixel_text("DESKTOP-PET", label="Desktop-pet"))
     src = re.sub(r"\{\{PIXEL:([^}]*)\}\}", lambda m: pixel_text(m.group(1), "pixlabel"), src)

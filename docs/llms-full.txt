@@ -1,0 +1,52 @@
+# Desktop-pet
+
+> A small desk companion: two rounded eyes on a 0.96 inch OLED, driven by an STM32 Black Pill. It glances around, blinks and dozes off, shows the time and the weather, and is the physical face of AMINAL, a Windows voice assistant.
+
+- Handbook: https://www.mosambiswas.com/Desktop-pet/
+- Handbook as a PDF: https://www.mosambiswas.com/Desktop-pet/Desktop-pet-Handbook.pdf
+- Source: https://github.com/BiswasMosam/Desktop-pet
+- Licence: MIT
+
+Made by [Mosam Biswas](https://www.mosambiswas.com/), a software engineer in Navi Mumbai, India.
+
+## The face
+
+- Idle: glances around, blinks and fidgets.
+- Happy: a tap on its button, and the eyes curve into arcs.
+- In love: three taps in a row, and beating hearts.
+- Sleepy: left alone for 30 seconds, the eyes droop and the time shows small in a corner.
+- Listening, thinking and speaking: it follows AMINAL, with a mouth that opens with the voice.
+
+Every movement eases toward a target, so glances glide and falling asleep is a slow droop.
+
+## The screens
+
+Clock, weather with an animated icon, a countdown timer, usage of a Claude plan, and connection status. Reminders, mail and the next calendar event slide down as a card.
+
+## It follows the PC
+
+- Music: it puts on headphones, dances, or turns into a 16-bar visualizer of what the speakers are playing.
+- Films: it looks up with a bucket of popcorn.
+- Code: glasses on, reading along, with paws that type when you do.
+- Games: eyes narrowed, a controller in its hands.
+- Selfies: it becomes a camera and counts down with AMINAL's voice.
+
+What is in front is judged by the program, its folder and the window title, never by what is in the window or what is typed.
+
+## With and without the PC
+
+Over USB or WiFi it is AMINAL's face. On a charger with the PC off, the optional ESP-01 lets it fetch its own time and weather.
+
+## Hardware
+
+- WeAct Black Pill, STM32F401CC or STM32F411CE
+- 0.96 inch SSD1306 OLED, 128x64, I2C: SCL to B6, SDA to B7, powered from 3V3
+- ESP-01 WiFi module, optional, powered from 3V3 and never 5V
+- TTP223 touch sensor, optional
+- A 3D-printable head, 66 x 89.5 x 58 mm
+
+The full wiring tables are in the README: https://github.com/BiswasMosam/Desktop-pet#wiring
+
+## How it talks
+
+One protocol serves USB and WiFi: short text commands, one per line. The specification is the header comment of `src/link.cpp`: https://github.com/BiswasMosam/Desktop-pet/blob/master/src/link.cpp
